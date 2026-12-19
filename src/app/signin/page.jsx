@@ -1,0 +1,216 @@
+"use client";
+
+import React, { useState } from "react";
+import Link from "next/link";
+import Image from "next/image";
+import { Playfair_Display } from "next/font/google";
+import { authClient } from "@/lib/auth-client";
+
+const playfair = Playfair_Display({
+  subsets: ["latin"],
+  display: "swap",
+});
+
+const SigninPage = () => {
+  const [form, setForm] = useState({
+     email: "",
+      password: "",
+  });
+
+
+  const handleChange = (e) => {
+    setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
+  };
+
+  // Design preview only — no accounts or sessions are created.
+ 
+
+   const handleGoogleSignin = async ()=> {
+    const data = await authClient.signIn.social({
+      provider: "google",
+    });
+    console.log(data, "data");
+  };
+
+  const handleLoginFunc = async (data) => {
+    console.log(data, "data");
+
+    const { data: res, error } = await authClient.signIn.email({
+      email: data.email, // required
+      password: data.password, // required
+      rememberMe: true,
+      callbackURL: "/",
+    });
+
+    console.log(res, error);
+
+    if (error) {
+      alert(error.message);
+      return;
+    }
+
+    if (res) {
+      alert("Signin Successful");
+    }
+  };
+
+  const handleSubmit = async (e) => {
+  e.preventDefault();
+  await handleLoginFunc(form);
+};
+
+
+  const inputClass =
+    "w-full rounded-lg border border-[#E4E1DA] bg-white px-4 py-2.5 text-sm text-[#1F1F1B] placeholder:text-[#A3A29B] outline-none transition focus:border-[#1B4B3C] focus:ring-2 focus:ring-[#1B4B3C]/15";
+
+  const labelClass = "mb-1.5 block text-[13px] font-medium text-[#2B2B26]";
+
+  return (
+    <div className="flex min-h-[calc(100vh-4rem)] items-center justify-center bg-[#FBF9F3] px-4 py-10">
+      <div className="grid w-full max-w-5xl overflow-hidden rounded-2xl border border-[#ECE9E1] bg-white shadow-[0_24px_60px_-32px_rgba(20,35,28,0.35)] md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
+        {/* ================= LEFT — HERO IMAGE ================= */}
+        <div className="relative min-h-[260px] md:min-h-[660px]">
+          <Image
+            src="/assets/signup-banquet.jpg"
+            alt="Elegant catering banquet table dressed with white flowers and candles"
+            fill
+            sizes="(max-width: 768px) 100vw, 45vw"
+            className="object-cover"
+            priority
+          />
+          <div className="absolute inset-0 bg-linear-to-t from-black/80 via-black/25 to-transparent" />
+
+          <div className="absolute inset-x-0 bottom-0 p-7 md:p-8">
+            <p className="mb-3 text-[11px] font-bold uppercase tracking-[0.22em] text-[#E7B24C]">
+              Welcome to CaterPro
+            </p>
+            <h2
+              className={`${playfair.className} text-3xl font-bold leading-[1.08] text-white md:text-[40px]`}
+            >
+              Something worth
+              <br />
+              gathering for.
+            </h2>
+          </div>
+        </div>
+
+        {/* ================= RIGHT — SIGN UP FORM ================= */}
+        <div className="flex flex-col justify-center px-6 py-9 sm:px-10 md:py-12">
+          <h1
+            className={`${playfair.className} text-[30px] font-bold leading-tight text-[#13251D] md:text-[34px]`}
+          >
+              Sign in to CaterPro
+          </h1>
+          <p className="mt-1 text-[13px] text-[#77776F]">
+            Design preview only. No accounts or sessions are created.
+          </p>
+
+          <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+            {/* Full name */}
+            {/* <div>
+              <label htmlFor="fullName" className={labelClass}>
+                Full name
+              </label>
+              <input
+                id="fullName"
+                name="fullName"
+                type="text"
+                autoComplete="name"
+                value={form.fullName}
+                onChange={handleChange}
+                className={inputClass}
+              />
+            </div> */}
+
+            {/* Email address */}
+            <div>
+              <label htmlFor="email" className={labelClass}>
+                Email address
+              </label>
+              <input
+                id="email"
+                name="email"
+                type="email"
+                autoComplete="email"
+                value={form.email}
+                onChange={handleChange}
+                className={inputClass}
+              />
+            </div>
+
+            {/* Phone (optional) */}
+            {/* <div>
+              <label htmlFor="phone" className={labelClass}>
+                Phone (optional)
+              </label>
+              <input
+                id="phone"
+                name="phone"
+                type="tel"
+                autoComplete="tel"
+                value={form.phone}
+                onChange={handleChange}
+                className={inputClass}
+              />
+            </div> */}
+
+            {/* Password */}
+            <div>
+              <label htmlFor="password" className={labelClass}>
+                Password
+              </label>
+              <input
+                id="password"
+                name="password"
+                type="password"
+                autoComplete="new-password"
+                placeholder="At least 8 characters"
+                value={form.password}
+                onChange={handleChange}
+                className={inputClass}
+              />
+            </div>
+
+            {/* Create Account */}
+            <button
+              type="submit"
+              className="w-full rounded-lg bg-[#1B4B3C] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#163E33] focus:outline-none focus:ring-2 focus:ring-[#1B4B3C]/40 focus:ring-offset-2"
+            >
+         Sign in 
+            </button>
+
+            {/* Continue with Google */}
+            <button
+              type="button"
+              className="w-full rounded-lg border border-[#E4E1DA] bg-white px-4 py-3 text-sm font-medium text-[#1F1F1B] transition hover:bg-[#F7F5EF] focus:outline-none focus:ring-2 focus:ring-[#1B4B3C]/20"
+            >
+              Continue with Google
+            </button>
+          </form>
+
+          {/* Already have an account? */}
+          <p className="mt-5 text-[13px] text-[#77776F]">
+          New to CaterPro? {" "}
+            <Link
+              href="/signup"
+              className="font-medium text-[#13251D] underline underline-offset-2 hover:text-[#1B4B3C]"
+            >
+              Create an account
+            </Link>
+          </p>
+
+          {/* Preview Customer Dashboard */}
+          <button
+            type="button"
+            className="mt-4 flex w-full items-center justify-center gap-2 rounded-lg border border-[#E4E1DA] bg-white px-4 py-3 text-sm font-medium text-[#1F1F1B] transition hover:bg-[#F7F5EF] focus:outline-none focus:ring-2 focus:ring-[#1B4B3C]/20"
+          >
+            Preview Customer Dashboard
+            <span aria-hidden="true">&rarr;</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default SigninPage;
