@@ -1,7 +1,7 @@
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import NextThemeProvider from "@/providers/NextThemeProvider";
-import Navber from '@/components/shared/Navber'
+// import Navber from '@/components/shared/Navber'
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -26,7 +26,7 @@ export default function RootLayout({ children }) {
     >
       <body className="min-h-full flex flex-col">
          <NextThemeProvider>
-          <Navber />
+          {/* <Navber /> */}
            {children}
           
           </NextThemeProvider> 

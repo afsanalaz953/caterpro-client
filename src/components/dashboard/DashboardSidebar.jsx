@@ -12,16 +12,16 @@ const session = await auth.api.getSession({
   headers: await headers()
 })
 const user = session?.user 
-const role = user?.role || 'buyer'
+const role = user?.role || 'customer'
 // console.log(role, "role")
 // console.log(user, "user")
 
 const dashboardItems={
  customer: [
   {icon: House, label: "Overview", link:'/dashboard/customer'},
-    {icon: Magnifier, label: "Packages", link:'/dashboard/customer/package'},
-    {icon: Bell, label: "My Bookings", link: '/dashboard/customer/bookings'},
-    {icon: Envelope, label: "Bookings Details", link:'/dashboard/customer/bookings/[id]'},
+    {icon: Magnifier, label: "Packages", link:'/dashboard/customer/mypackages'},
+    {icon: Bell, label: "My Bookings", link: '/dashboard/customer/mybookings'},
+    {icon: Envelope, label: "Bookings Details", link:'/dashboard/customer/mybookings/${id}'},
     {icon: Person, label: "Profile", link: '/dashboard/customer/profile'},
     // {icon: Gear, label: "Settings"},
 
@@ -76,16 +76,16 @@ console.log(navItems, "navitems")
         Menu
       </Button>
       <div className="font-bold text-orange-500 text-2xl border-b mt-0 pt-0 ">
-         ReSell Hub 
+         CaterPro
         </div>
-      <nav className="flex flex-col gap-1 mt-10">
+      <nav className="flex flex-col gap-1 mt-10 bg-[#4A2B13]">
        
                 {navItems.map((item) => (
                   <Link key={item.label} href={item.link} > 
                   <button
                    
                     
-                    className="flex items-center gap-3 rounded-xl px-6 py-2.5 text-sm text-white transition-colors hover:bg-[#FF6900]"
+                    className="flex items-center gap-3 rounded-xl px-6 py-2.5 text-sm text-white transition-colors hover:bg-[#4A2B13]"
                     type="button"
                   >
                     <item.icon className="size-5 text-muted" />
