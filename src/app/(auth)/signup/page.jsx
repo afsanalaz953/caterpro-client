@@ -235,6 +235,7 @@ const handleSubmit = async (e) => {
                 required
               >
                 <option value="customer">Customer</option>
+                <option value="manager">Manager</option>
                 <option value="admin">Admin</option>
               </select>
               {/* {errors.role && (

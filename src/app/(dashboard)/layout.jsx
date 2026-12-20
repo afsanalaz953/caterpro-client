@@ -24,7 +24,11 @@ export default function DashboardLayout({ children}) {
    <DashboardSidebar /> 
     </div>
  
- <main  className='p-2'> {children} </main>
+ <main  className='p-2 flex-1 w-full '> 
+  
+  {children} 
+  
+  </main>
 </div>
 
      </div>
