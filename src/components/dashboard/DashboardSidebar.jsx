@@ -38,12 +38,12 @@ manager: [
  ],
  admin:[
   {icon: House, label: "Overview", link:'/dashboard/admin'},
-    {icon: Magnifier, label: "All Managers", link:'/dashboard/admin/managers'},
-    {icon: Bell, label: "All Customers", link:'/dashboard/admin/customers'},
-    {icon: Envelope, label: "All Packages", link:'/dashboard/admin/packages'},
-    {icon: Person, label: "All Categories", link:'/dashboard/admin/categories'},
-    {icon: Person, label: "All Bookings", link:'/dashboard/admin/bookings'},
-    {icon: Person, label: "All Transactions", link:'/dashboard/admin/transactions'},
+    {icon: Magnifier, label: "All Managers", link:'/dashboard/admin/allmanagers'},
+    {icon: Bell, label: "All Customers", link:'/dashboard/admin/allcustomers'},
+    {icon: Envelope, label: "All Packages", link:'/dashboard/admin/allpackages'},
+    {icon: Person, label: "All Categories", link:'/dashboard/admin/allcategories'},
+    {icon: Person, label: "All Bookings", link:'/dashboard/admin/allbookings'},
+    {icon: Person, label: "All Transactions", link:'/dashboard/admin/alltransactions'},
     // {icon: Gear, label: "Settings"},
 
  ],

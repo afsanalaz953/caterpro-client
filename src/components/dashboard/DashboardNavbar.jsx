@@ -66,7 +66,7 @@ console.log (user, "user");
             <div className='flex gap-2  items-center'>
                <ul className='flex gap-4 text-orange-600 font-bold'>
                                    <li className=''><Link href={"/"} className={`${isActive ("/") ? "  border-b-4 border-b-orange-600": "" }`}  >Home</Link></li>
-                                   <li><Link href={"/packages"} className={`${isActive ("/packages") ? " border-b-4 border-b-green-600" : ""}`} >Packages</Link></li>
+                                   <li><Link href={"/allpackages"} className={`${isActive ("/allpackages") ? " border-b-4 border-b-green-600" : ""}`} >Catering Packages</Link></li>
               </ul>
                </div>
                {/* user part */}

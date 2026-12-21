@@ -21,7 +21,7 @@ const Navbar = () => {
 
   const links = [
     { href: "/", label: "Home" },
-    { href: "/cateringpackages", label: "Catering Packages" },
+    { href: "/allpackages", label: "Catering Packages" },
     { href: "/about", label: "About Us" },
     { href: "/contact", label: "Contact" },
   ];
