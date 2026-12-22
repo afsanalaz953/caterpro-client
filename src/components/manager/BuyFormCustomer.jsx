@@ -92,6 +92,7 @@ export default function BuyFormCustomer({ singleEquip, action, method = "post" }
       eventDate:    formData.get("eventDate") ?? "",
       instructions: selected,
       userId: session?.user?.id,
+      status: Pending ,
 
       // ❗ customerId ইচ্ছাকৃতভাবে নেই — server token/session থেকে নিবে
       // ❗ status ইচ্ছাকৃতভাবে নেই — server "pending" সেট করবে

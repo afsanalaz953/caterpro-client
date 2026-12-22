@@ -2,6 +2,7 @@ import { auth } from '@/lib/auth';
 import React from 'react';
 import { headers } from "next/headers";
 import { redirect } from 'next/navigation';
+import BookingTable from '@/components/customer/BookingTable';
 
 const CustomerBookingPage = async() => {
     const session = await auth.api.getSession({
@@ -46,7 +47,13 @@ const res = await fetch(`${process.env.NEXT_PUBLIC_SERVER_URL}/api/customer/mybo
 
     return (
         <div>
-            
+            customers rental page
+             <h1>My Order List  ({bookings.length}) </h1> 
+           <div>
+              <BookingTable bookings={bookings} />
+              {/* ai props ta same same hobe both component and page. 
+              means ordertable a je props pathiaso, sei props e hobe  */}
+           </div>
         </div>
     );
 };
