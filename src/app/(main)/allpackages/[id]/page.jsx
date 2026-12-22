@@ -153,7 +153,7 @@ const ProductDetailsPage = async ({ params }) => {
               </p>
 
               {/* Book button — functionality to be added later */}
-              <Button
+              {/* <Button
                 type="button"
                 fullWidth
                 size="lg"
@@ -161,13 +161,13 @@ const ProductDetailsPage = async ({ params }) => {
               >
                 Book This Package
                 <ArrowRight className="size-4" />
-              </Button>
+              </Button> */}
               {/* / */}
               <div>
               {userRole === 'customer' ? (       
   <BuyFormCustomer 
   singleEquip={singleEquip} 
-// action="/api/checkout_sessions"
+action="/dashboard/customer/mybookings/${id}"
 // //  token={token} 
 method="POST"
 />

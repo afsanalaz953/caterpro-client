@@ -1,11 +1,26 @@
 "use client";
 
 import React, { useState } from "react";
-import { Button, Input, Label, Modal, Surface, TextField } from "@heroui/react";
+import { Button, Input, Label, Modal, Surface, TextField, DatePicker,
+   Calendar,DateField, Select, ListBox
+ } from "@heroui/react";
+ import { Calendar as CalendarIcon } from "lucide-react";
+import { parseDate } from "@internationalized/date";
 import { authClient } from "@/lib/auth-client";
+
+const instructions = [
+  { id: "packing", label: "Leftover packing, cleaning, noise restriction" },
+  { id: "buffet", label: "Buffet" },
+  { id: "kids", label: "Kids arrangement" },
+  { id: "halal", label: "Halal food" },
+  { id: "waiter", label: "Waiter serve korbe" },
+];
+
 
 export default function BuyFormCustomer({ singleEquip, action, method = "post" }) {
   const [isOpen, setIsOpen] = useState(false);
+  const [selected, setSelected] = useState([]);
+
   const { data: session } = authClient.useSession();
   const user = session?.user;
 
@@ -43,7 +58,7 @@ export default function BuyFormCustomer({ singleEquip, action, method = "post" }
 
   return (
     <div>
-      <Button className="w-full" onPress={() => setIsOpen(true)}>
+      <Button className="w-full bg-[#14432F] text-white mt-6" onPress={() => setIsOpen(true)}>
         Book Package
       </Button>
 
@@ -53,7 +68,7 @@ export default function BuyFormCustomer({ singleEquip, action, method = "post" }
             <Modal.Dialog className="sm:max-w-md">
               <Modal.CloseTrigger />
               <Modal.Header>
-                <Modal.Heading>Book Package</Modal.Heading>
+                <Modal.Heading className="">Book Package</Modal.Heading>
               </Modal.Header>
 
               <Modal.Body className="p-6">
@@ -98,7 +113,78 @@ export default function BuyFormCustomer({ singleEquip, action, method = "post" }
                       <Label>Customer Location</Label>
                       <Input placeholder="Location" />
                     </TextField>
+                    {/* event date */}
+ <DatePicker
+    isRequired
+    name="eventDate"
+    className="w-full"
+  
+  >
+    <Label>Event date</Label>
 
+    <DateField.Group fullWidth className="flex items-center rounded-lg border border-default-200 bg-white px-3 py-2">
+      <DateField.Input className="flex-1 text-sm">
+        {(segment) => <DateField.Segment segment={segment} />}
+      </DateField.Input>
+
+      <DateField.Suffix>
+        <DatePicker.Trigger className="ml-2 flex items-center justify-center text-foreground">
+          <CalendarIcon className="h-4 w-4" />
+        </DatePicker.Trigger>
+      </DateField.Suffix>
+    </DateField.Group>
+
+    <DatePicker.Popover className="rounded-lg border bg-white p-2 shadow-lg">
+      <Calendar aria-label="Event date">
+        <Calendar.Header className="flex items-center justify-between pb-2">
+          <Calendar.YearPickerTrigger>
+            <Calendar.YearPickerTriggerHeading />
+            <Calendar.YearPickerTriggerIndicator />
+          </Calendar.YearPickerTrigger>
+          <Calendar.NavButton slot="previous" />
+          <Calendar.NavButton slot="next" />
+        </Calendar.Header>
+
+        <Calendar.Grid>
+          <Calendar.GridHeader>
+            {(day) => <Calendar.HeaderCell>{day}</Calendar.HeaderCell>}
+          </Calendar.GridHeader>
+          <Calendar.GridBody>
+            {(date) => <Calendar.Cell date={date} />}
+          </Calendar.GridBody>
+        </Calendar.Grid>
+      </Calendar>
+    </DatePicker.Popover>
+  </DatePicker>
+  {/* special instruction */}
+  <Select
+      selectionMode="multiple"
+      value={selected}
+      onChange={setSelected}
+      placeholder="Select special instructions"
+    >
+      <Label>Special Instructions</Label>
+
+      <Select.Trigger>
+        <Select.Value />
+        <Select.Indicator />
+      </Select.Trigger>
+
+      <Select.Popover>
+        <ListBox>
+          {instructions.map((item) => (
+            <ListBox.Item
+              key={item.id}
+              id={item.id}
+              textValue={item.label}
+            >
+              {item.label}
+              <ListBox.ItemIndicator />
+            </ListBox.Item>
+          ))}
+        </ListBox>
+      </Select.Popover>
+    </Select>
                     {/* Guest / Quantity */}
                     <TextField
                       isRequired
@@ -127,12 +213,16 @@ export default function BuyFormCustomer({ singleEquip, action, method = "post" }
 
                     <div className="flex gap-12">
                       <Button slot="close" variant="secondary">Cancel</Button>
-                      <Button
+                     
+                         <Button
                         type="submit"
                         isDisabled={isLoading || guests < minGuests}
                       >
-                        {isLoading ? "Creating Order..." : "Buy Package"}
+                        {isLoading ? "Booking Order..." : "Book Package"}
                       </Button>
+                      
+                 
+                   
                     </div>
                   </form>
                 </Surface>
