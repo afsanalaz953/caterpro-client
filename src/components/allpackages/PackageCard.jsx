@@ -126,7 +126,7 @@ const PackageCard = ({ catpackage }) => {
             </CardTitle>
           
             {pricePerPerson != null && (
-              <span className="flex shrink-0 flex gap-6 items-end rounded-lg bg-[#FFC000] px-2 py-1">
+              <span className="flex shrink-0  gap-6 items-end rounded-lg bg-[#FFC000] px-2 py-1">
                 <span className="flex items-center gap-1 font-bold">
                  
                   /person  {pricePerPerson} 

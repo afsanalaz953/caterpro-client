@@ -13,6 +13,7 @@ import { ArrowLeft, ArrowRight, Phone, Mail } from "lucide-react";
 import { Playfair_Display } from "next/font/google";
 import { auth } from '@/lib/auth';
 import { headers } from 'next/headers';
+import BuyFormCustomer from "@/components/manager/BuyFormCustomer";
 
 const playfair = Playfair_Display({
   subsets: ["latin"],
@@ -63,7 +64,8 @@ const ProductDetailsPage = async ({ params }) => {
   const menuItems = Array.isArray(includedMenu) ? includedMenu : [];
 
   return (
-    <div className="min-h-screen bg-[#FBF9F4] text-[#1B2320]">
+    <div className="min-h-screen bg-slate-100 text-[#1B2320]">
+      {/* bg-[#FBF9F4] */}
       <div className="mx-auto w-full max-w-6xl px-4 py-8 lg:py-10">
         {/* ---------- Back button ---------- */}
         <Link
@@ -160,6 +162,24 @@ const ProductDetailsPage = async ({ params }) => {
                 Book This Package
                 <ArrowRight className="size-4" />
               </Button>
+              {/* / */}
+              <div>
+              {userRole === 'customer' ? (       
+  <BuyFormCustomer 
+  singleEquip={singleEquip} 
+// action="/api/checkout_sessions"
+// //  token={token} 
+method="POST"
+/>
+) : (
+              <div className="mt-4 p-3 bg-red-50 border border-red-200 rounded-lg text-red-600 text-center">
+                ⛔ Only customer can Purchase the Product 
+                {userRole === 'owner' && ' You are a owner '}
+                {!userRole && ' Please login'}
+                            </div>
+   )}
+ </div>
+              {/*  */}
             </CardContent>
           </Card>
         </div>
