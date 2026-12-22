@@ -167,9 +167,9 @@ const ProductDetailsPage = async ({ params }) => {
               {userRole === 'customer' ? (       
   <BuyFormCustomer 
   singleEquip={singleEquip} 
-action="/dashboard/customer/mybookings/${id}"
+// action={`/dashboard/customer/mybookings/${id}`}
 // //  token={token} 
-method="POST"
+// method="POST"
 />
 ) : (
               <div className="mt-4 p-3 bg-red-50 border border-red-200 rounded-lg text-red-600 text-center">

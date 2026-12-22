@@ -56,6 +56,72 @@ export default function BuyFormCustomer({ singleEquip, action, method = "post" }
     setIsLoading(true);
   };
 
+   const onSubmit = async (e) => {
+    e.preventDefault();
+   
+    // if (!_id) {
+    //   toast.error("Product id missing");
+    //   return;
+    // }
+   
+   const formData = new FormData(e.currentTarget);
+   
+   const payload = {
+      // package info
+      packageId:    singleEquip._id || singleEquip.id,
+      packageName:  singleEquip.packageName ?? "",
+      category:     singleEquip.category ?? "",
+      pricePerPerson,
+      minGuests,
+      quantity:     guests,
+      totalPrice,
+
+      // manager snapshot
+      managerId:    singleEquip.managerId ?? "",
+      managerName:  singleEquip.managerName ?? "",
+      managerEmail: singleEquip.managerEmail ?? "",
+      managerPhone: singleEquip.managerPhone ?? "",
+
+      // customer info — visible fields
+      customerName:         formData.get("name") ?? "",
+      customerEmail:        formData.get("email") ?? "",
+      customerPhone:        formData.get("phone") ?? "",
+      customerLocation:     formData.get("location") ?? "",
+
+      // date & instructions
+      eventDate:    formData.get("eventDate") ?? "",
+      instructions: selected,
+      userId: session?.user?.id,
+
+      // ❗ customerId ইচ্ছাকৃতভাবে নেই — server token/session থেকে নিবে
+      // ❗ status ইচ্ছাকৃতভাবে নেই — server "pending" সেট করবে
+    };
+const res = await fetch(
+        `${process.env.NEXT_PUBLIC_SERVER_URL}/api/customer/mybookings`,
+        {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify(payload),
+        }
+      );
+
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+    //   await res.json();
+const data = await res.json()
+console.log( 'data after post',data);
+    
+ window.location.reload();
+//  toast.success("Product updated successfully ✅", {
+//         autoClose: 1000,
+//         position: "bottom-left",
+//       });
+    //   router.refresh();
+   
+
+
+}
+   
   return (
     <div>
       <Button className="w-full bg-[#14432F] text-white mt-6" onPress={() => setIsOpen(true)}>
@@ -74,9 +140,8 @@ export default function BuyFormCustomer({ singleEquip, action, method = "post" }
               <Modal.Body className="p-6">
                 <Surface variant="default">
                   <form
-                    action={action}
-                    method={method}
-                    onSubmit={handleBuying}
+                   
+                    onSubmit={onSubmit}
                     className="flex flex-col gap-4"
                   >
                     {/* ---- Hidden ---- */}
