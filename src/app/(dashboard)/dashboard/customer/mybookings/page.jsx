@@ -28,7 +28,7 @@ console.log(session, userId, "rental session")
 
  let bookings = [];
  try{
-const res = await fetch(`${process.env.NEXT_PUBLIC_SERVER_URL}/api/customer/mybookings/${userId}`, {
+const res = await fetch(`${process.env.NEXT_PUBLIC_SERVER_URL}/api/customer/mybookings/user/${userId}`, {
   cache: 'no-store',
 
 //   headers:{

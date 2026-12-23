@@ -1,9 +1,11 @@
 
 import {
+  Button,
   Table,
 } from "@heroui/react";
 // import { div } from "framer-motion/client";
-// import CancelledButton from '@/components/customer/RentalCancelButton';
+import CustomerCancelButton from '@/components/customer/CustomerCancelButton';
+import Link from "next/link";
 // import OrderStatusBadge from '@/components/customer/OrderStatusBadge';
 // // import BuyerAcceptButton from '@/components/dashboard/BuyerAcceptButton';
 // import BuyerPendingButton from '@/components/dashboard/BuyerPendingButton';
@@ -31,70 +33,7 @@ const BookingTable = ({bookings}) => {
 
  <Table className='lg:w-min-700 bg-[#FFC000] my-10 md:`w-[760px]` '>
 
-  {/* <Table.ScrollContainer>
-    <Table.Content aria-label="Team members" className='p-4'>
-      <Table.Header>
-        {/* <Table.Column className= "font-bold text-lg">Photo</Table.Column> */}
-        {/* <Table.Column className= "font-bold text-lg"  isRowHeader>Product Name</Table.Column>
-        <Table.Column className= "font-bold text-lg">Quantity</Table.Column>
-        <Table.Column className= "font-bold text-lg">Price</Table.Column>
-        <Table.Column className= "font-bold text-lg">Total Price</Table.Column>
-        {/* <Table.Column>booking Id</Table.Column>  */}
-        {/* <Table.Column className= "font-bold text-lg" >Order Status</Table.Column>
-        <Table.Column className= "font-bold text-lg" >Action</Table.Column> 
-      </Table.Header>
-      <Table.Body>
-         {bookings && bookings.map((bookedData) => ( 
-      
-          <Table.Row key={bookedData?._id}>  */}
-            {/* <Table.Cell>
-              <Image
-                src={bookedData.tutorImage}
-                alt={bookedData.tutorName}
-                width={50}
-                height={50}
-                className="rounded-full object-cover"
-              />
-            </Table.Cell> */}
-            {/* <Table.Cell>{bookedData.title}</Table.Cell>
-            <Table.Cell> {bookedData.quantity} </Table.Cell>
-             {/* <Table.Cell>{bookedData._id}</Table.Cell>  */}
-            {/* <Table.Cell>{bookedData.price}</Table.Cell>
-            <Table.Cell>{bookedData.totalPrice}</Table.Cell>
-            <Table.Cell className="" > {bookedData.status}</Table.Cell> 
-           
-              <Table.Cell className="flex gap-3 bg-white p-8">
-                {bookedData.status === "pending" && (
-                <CancelledButton 
-                bookingId = {bookedData._id} 
-                status={bookedData.status} 
-                />
-                )} */}
-                 {/* {(bookedData.status === "approved" || bookedData.status === "accepted") && (
-                      <Chip className="text-sm text-black bg-green-500 font-medium">
-                        ⚠️ Cannot cancel (approved)
-                      </Chip>
-                    )}
-
-                    {bookedData.status === "cancelled" && (
-                      <Chip className="text-sm text-black bg-orange-500 font-medium">
-                        ❌ Cancelled
-                      </Chip>
-                    )} */} 
-                  {/* <BuyerAcceptButton bookingId = {bookedData._id} status={bookedData.status}   />    
-                  <BuyerPendingButton bookingId = {bookedData._id} status={bookedData.status}   />    
-                    */}
-                       {/* </Table.Cell>
-               */}
-          
-            {/* <Table.Cell className="" > {bookedData.status|| Cancelled}</Table.Cell>  */}
-            {/* <Table.Cell> <Button bookingId = {bookedData._id} /> </Table.Cell> */}
-            {/* <Table.Cell> <CancelledButton bookingId = {bookedData._id} status={bookedData.tutorStatus}  /> </Table.Cell> */}
-          {/* </Table.Row>
-        ))}
-      </Table.Body>
-    </Table.Content>
-  </Table.ScrollContainer> */}
+ 
 
 <Table.ScrollContainer>
     <Table.Content aria-label="Team members" className='p-4'>
@@ -142,11 +81,11 @@ Booking Status
             <Table.Cell>{orderedData.managerName}</Table.Cell>
             {/* <Table.Cell>{bookedData._id}</Table.Cell> */}
             <Table.Cell>{orderedData.eventDate}</Table.Cell> 
-            <Table.Cell>{orderedData.Guests}</Table.Cell> 
+            <Table.Cell>{orderedData.quantity}</Table.Cell> 
             {/* <Table.Cell>{orderedData.metadata?.rentalStartDate}</Table.Cell> 
             <Table.Cell>$ {orderedData.price}</Table.Cell>
             <Table.Cell className="" > {orderedData.metadata?.quantity}</Table.Cell>  */}
-            <Table.Cell className="" > {orderedData.metadata?.totalPrice}</Table.Cell> 
+            <Table.Cell className="" > {orderedData.totalPrice}</Table.Cell> 
            
             {/* <Table.Cell className="text-green-500" >  <OrderStatusBadge orderId={orderedData._id}
     currentStatus={orderedData.status}  /> </Table.Cell>  */}
@@ -157,8 +96,12 @@ Booking Status
            < CancelledButton id={orderedData._id} />
             </Table.Cell>  */}
             <Table.Cell className='flex gap-2'>  
-                cancel 
-           {/* < CancelledButton id={orderedData._id} orderStatus={orderedData.orderStatus}  /> */}
+          <Link href={`/dashboard/customer/mybookings/${orderedData._id}`}> <Button className='rounded-2xl p-4'>
+          View
+          </Button> 
+          </Link>
+          <Button> Edit   </Button>
+           <CustomerCancelButton id={orderedData._id}  />
             </Table.Cell> 
            
             {/* <Table.Cell className="" > {Success || Cancelled}</Table.Cell> */}

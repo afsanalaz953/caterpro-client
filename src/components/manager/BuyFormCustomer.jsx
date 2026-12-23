@@ -1,5 +1,6 @@
-"use client";
 
+"use client";
+import { useRouter } from 'next/navigation';
 import React, { useState } from "react";
 import { Button, Input, Label, Modal, Surface, TextField, DatePicker,
    Calendar,DateField, Select, ListBox
@@ -7,19 +8,16 @@ import { Button, Input, Label, Modal, Surface, TextField, DatePicker,
  import { Calendar as CalendarIcon } from "lucide-react";
 import { parseDate } from "@internationalized/date";
 import { authClient } from "@/lib/auth-client";
+import Link from "next/link";
 
-const instructions = [
-  { id: "packing", label: "Leftover packing, cleaning, noise restriction" },
-  { id: "buffet", label: "Buffet" },
-  { id: "kids", label: "Kids arrangement" },
-  { id: "halal", label: "Halal food" },
-  { id: "waiter", label: "Waiter serve korbe" },
-];
+
+import { INSTRUCTION_OPTIONS as instructions } from "@/lib/instructions";
 
 
 export default function BuyFormCustomer({ singleEquip, action, method = "post" }) {
   const [isOpen, setIsOpen] = useState(false);
   const [selected, setSelected] = useState([]);
+  const router = useRouter();
 
   const { data: session } = authClient.useSession();
   const user = session?.user;
@@ -73,7 +71,8 @@ export default function BuyFormCustomer({ singleEquip, action, method = "post" }
       category:     singleEquip.category ?? "",
       pricePerPerson,
       minGuests,
-      quantity:     guests,
+      quantity:  guests,    
+     
       totalPrice,
 
       // manager snapshot
@@ -92,11 +91,13 @@ export default function BuyFormCustomer({ singleEquip, action, method = "post" }
       eventDate:    formData.get("eventDate") ?? "",
       instructions: selected,
       userId: session?.user?.id,
-      status: Pending ,
+      status: 'Pending' ,
+      
 
       // ❗ customerId ইচ্ছাকৃতভাবে নেই — server token/session থেকে নিবে
       // ❗ status ইচ্ছাকৃতভাবে নেই — server "pending" সেট করবে
     };
+
 const res = await fetch(
         `${process.env.NEXT_PUBLIC_SERVER_URL}/api/customer/mybookings`,
         {
@@ -111,8 +112,18 @@ const res = await fetch(
     //   await res.json();
 const data = await res.json()
 console.log( 'data after post',data);
+
+// ✅ 새 booking এর _id নিন এবং সরাসরি [id] page এ যান
+const newId = data._id || data.insertedId;
+
+if (newId) {
+  router.push(`/dashboard/customer/mybookings/${newId}`);
+} else {
+  console.warn("No _id in response, going to list");
+  router.push('/dashboard/customer/mybookings');
+}
     
- window.location.reload();
+//  window.location.reload();
 //  toast.success("Product updated successfully ✅", {
 //         autoClose: 1000,
 //         position: "bottom-left",
@@ -279,8 +290,8 @@ console.log( 'data after post',data);
 
                     <div className="flex gap-12">
                       <Button slot="close" variant="secondary">Cancel</Button>
-                     
-                         <Button
+               
+                     <Button
                         type="submit"
                         isDisabled={isLoading || guests < minGuests}
                       >
@@ -288,6 +299,10 @@ console.log( 'data after post',data);
                       </Button>
                       
                  
+                    
+                 
+                     
+                        
                    
                     </div>
                   </form>

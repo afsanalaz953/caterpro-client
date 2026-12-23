@@ -21,7 +21,7 @@ const dashboardItems={
   {icon: House, label: "Overview", link:'/dashboard/customer'},
     {icon: Magnifier, label: "Packages", link:'/dashboard/customer/mypackages'},
     {icon: Bell, label: "My Bookings", link: '/dashboard/customer/mybookings'},
-    {icon: Envelope, label: "Bookings Details", link:'/dashboard/customer/mybookings/${id}'},
+    // {icon: Envelope, label: "Bookings Details", link:`/dashboard/customer/mybookings/${id}`},
     {icon: Person, label: "Profile", link: '/dashboard/customer/profile'},
     // {icon: Gear, label: "Settings"},
 
