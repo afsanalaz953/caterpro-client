@@ -187,7 +187,9 @@ const BookingUpdateButton = ({ booking }) => {
                   <Select
                     selectionMode="multiple"
                     selectedKeys={selected}
-                    onChange={setSelected}
+                    onSelectionChange={(keys) =>
+                      setSelected(keys === "all" ? [] : Array.from(keys))
+                    }
                     placeholder="Select special instructions"
                   >
                     <Label>Special Instructions</Label>

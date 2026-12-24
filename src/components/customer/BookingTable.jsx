@@ -5,6 +5,7 @@ import {
 } from "@heroui/react";
 // import { div } from "framer-motion/client";
 import CustomerCancelButton from '@/components/customer/CustomerCancelButton';
+import BookingUpdateButton from '@/components/customer/BookingUpdateButton';
 import Link from "next/link";
 // import OrderStatusBadge from '@/components/customer/OrderStatusBadge';
 // // import BuyerAcceptButton from '@/components/dashboard/BuyerAcceptButton';
@@ -100,7 +101,7 @@ Booking Status
           View
           </Button> 
           </Link>
-          <Button> Edit   </Button>
+          <BookingUpdateButton booking={orderedData} />
            <CustomerCancelButton id={orderedData._id}  />
             </Table.Cell> 
            

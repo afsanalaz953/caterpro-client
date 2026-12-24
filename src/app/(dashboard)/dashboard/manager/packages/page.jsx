@@ -10,29 +10,30 @@ import {
   Select,
   ListBox,
   Button,
+  FieldError,
 } from "@heroui/react";
 
 export default function CreatePackagePage() {
   // Main package state
   const [packageData, setPackageData] = useState({
-    name: "",
-    description: "",
-    cateringCategory: "Wedding Catering",
-    visibility: "Published",
+    packageName: "",
+    packageDescription: "",
+    category: "Wedding Catering",
+    // visibility: "Published",
     pricePerPerson: "500",
     minGuests: "10",
-    imageUrl: "",
-    additionalInfo: "",
+    packageImage: "",
+    // additionalInfo: "",
   });
 
   // Dynamic menu items state (starts with 1 item)
   const [menuItems, setMenuItems] = useState([
     {
       id: 1,
-      name: "",
+      menuName: "",
       foodCategory: "Main Course",
-      shortDescription: "",
-      imageUrl: "",
+      menuDescription: "",
+      // imageUrl: "",
     },
   ]);
 
@@ -47,10 +48,10 @@ export default function CreatePackagePage() {
       ...prev,
       {
         id: Date.now(),
-        name: "",
+        menuName: "",
         foodCategory: "",
-        shortDescription: "",
-        imageUrl: "",
+        menuDescription: "",
+        // imageUrl: "",
       },
     ]);
   };
@@ -144,8 +145,8 @@ export default function CreatePackagePage() {
         <div className="space-y-4">
           {/* Package name */}
           <TextField
-            value={packageData.name}
-            onChange={(val) => handlePackageChange("name", val)}
+            value={packageData.packageName}
+            onChange={(val) => handlePackageChange("packageName", val)}
             className="w-full"
           >
             <Label className={labelClass}>Package name</Label>
@@ -154,8 +155,8 @@ export default function CreatePackagePage() {
 
           {/* Description */}
           <TextField
-            value={packageData.description}
-            onChange={(val) => handlePackageChange("description", val)}
+            value={packageData.packageDescription}
+            onChange={(val) => handlePackageChange("packageDescription", val)}
             className="w-full"
           >
             <Label className={labelClass}>Description</Label>
@@ -165,8 +166,8 @@ export default function CreatePackagePage() {
           {/* Catering Category & Visibility */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <Select
-              value={packageData.cateringCategory}
-              onChange={(val) => handlePackageChange("cateringCategory", val)}
+              value={packageData.category}
+              onChange={(val) => handlePackageChange("category", val)}
               className="w-full"
             >
               <Label className={labelClass}>Catering category</Label>
@@ -196,7 +197,7 @@ export default function CreatePackagePage() {
               </Select.Popover>
             </Select>
 
-            <Select
+            {/* <Select
               value={packageData.visibility}
               onChange={(val) => handlePackageChange("visibility", val)}
               className="w-full"
@@ -222,20 +223,30 @@ export default function CreatePackagePage() {
                   </ListBox.Item>
                 </ListBox>
               </Select.Popover>
-            </Select>
+            </Select> */}
+
           </div>
 
           {/* Price & Minimum Guests */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <TextField
+            {/* <TextField
               value={packageData.pricePerPerson}
               onChange={(val) => handlePackageChange("pricePerPerson", val)}
               className="w-full"
             >
-              <Label className={labelClass}>Price per person (BDT)</Label>
+              <Label className={labelClass}>Price per person ($)</Label>
               <Input className={fieldWrapperClass} />
+            </TextField> */}
+             <TextField name="pricePerPerson" isRequired>
+              <Label>Price per person ($)  </Label>
+              <Input
+                type="number"
+                placeholder="100"
+                className="rounded-2xl placeholder:text-slate-400 w-full text-center"
+              />
+              <FieldError />
             </TextField>
-
+{/* 
             <TextField
               value={packageData.minGuests}
               onChange={(val) => handlePackageChange("minGuests", val)}
@@ -243,13 +254,23 @@ export default function CreatePackagePage() {
             >
               <Label className={labelClass}>Minimum guests</Label>
               <Input className={fieldWrapperClass} />
+            </TextField> */}
+            <TextField name="minGuests" isRequired>
+              <Label> Minimum guests </Label>
+              <Input
+                type="number"
+                placeholder="10"
+                className="rounded-2xl placeholder:text-slate-400 w-full text-center"
+              />
+              <FieldError />
             </TextField>
+
           </div>
 
           {/* Package image URL */}
           <TextField
-            value={packageData.imageUrl}
-            onChange={(val) => handlePackageChange("imageUrl", val)}
+            value={packageData.packageImage}
+            onChange={(val) => handlePackageChange("packageImage", val)}
             className="w-full"
           >
             <Label className={labelClass}>Package image URL</Label>
@@ -257,14 +278,14 @@ export default function CreatePackagePage() {
           </TextField>
 
           {/* Additional Information */}
-          <TextField
+          {/* <TextField
             value={packageData.additionalInfo}
             onChange={(val) => handlePackageChange("additionalInfo", val)}
             className="w-full"
           >
             <Label className={labelClass}>Additional Information</Label>
             <TextArea className={`${fieldWrapperClass} min-h-[72px]`} />
-          </TextField>
+          </TextField> */}
         </div>
 
         {/* Included Menu Section */}
@@ -286,9 +307,9 @@ export default function CreatePackagePage() {
                 <div className="space-y-3">
                   {/* Item name */}
                   <TextField
-                    value={item.name}
+                    value={item.menuName}
                     onChange={(val) =>
-                      handleMenuItemChange(item.id, "name", val)
+                      handleMenuItemChange(item.id, "menuName", val)
                     }
                     className="w-full"
                   >
@@ -337,9 +358,9 @@ export default function CreatePackagePage() {
 
                   {/* Short description */}
                   <TextField
-                    value={item.shortDescription}
+                    value={item.menuDescription}
                     onChange={(val) =>
-                      handleMenuItemChange(item.id, "shortDescription", val)
+                      handleMenuItemChange(item.id, "menuDescription", val)
                     }
                     className="w-full"
                   >
@@ -348,7 +369,7 @@ export default function CreatePackagePage() {
                   </TextField>
 
                   {/* Image URL */}
-                  <TextField
+                  {/* <TextField
                     value={item.imageUrl}
                     onChange={(val) =>
                       handleMenuItemChange(item.id, "imageUrl", val)
@@ -357,7 +378,7 @@ export default function CreatePackagePage() {
                   >
                     <Label className={labelClass}>Image URL (optional)</Label>
                     <Input className={fieldWrapperClass} />
-                  </TextField>
+                  </TextField> */}
 
                   {/* Remove Button */}
                   <div className="pt-1">
