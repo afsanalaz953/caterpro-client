@@ -91,7 +91,8 @@ export default function BuyFormCustomer({ singleEquip, action, method = "post" }
       eventDate:    formData.get("eventDate") ?? "",
       instructions: selected,
       userId: session?.user?.id,
-      bookingStatus: 'Pending' ,
+      bookingStatus: 'Pending',
+      paymentStatus: 'Unpaid'
       
 
       // ❗ customerId ইচ্ছাকৃতভাবে নেই — server token/session থেকে নিবে

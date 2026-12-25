@@ -61,7 +61,7 @@ const CustomerBookingDetailsPage = async ({ params }) => {
   }
 
   const bookingRef = `CP-${String(booking._id ?? id).slice(-4).toUpperCase()}`;
-  const status = booking.status ?? "Pending";
+  const bookingStatus = booking.bookingStatus ?? "Pending";
   const menuItems = Array.isArray(packageData?.includedMenu)
     ? packageData.includedMenu
     : [];
@@ -141,12 +141,12 @@ const CustomerBookingDetailsPage = async ({ params }) => {
                   {booking.packageName}
                 </h2>
                 <Chip
-                  color={status === "Pending" ? "warning" : "success"}
+                  color={bookingStatus === "Pending" ? "warning" : "success"}
                   // variant="soft"
                   size="sm"
                   className="bg-pink-200 font-bold"
                 >
-                  {status}
+                  {bookingStatus}
                 </Chip>
               </div>
 
@@ -186,10 +186,11 @@ const CustomerBookingDetailsPage = async ({ params }) => {
 
           {/* ---- Right: booking progress (managed by manager) ---- */}
           <BookingProgressCard
-            status={status}
+            bookingStatus={bookingStatus}
             totalPrice={booking.totalPrice}
-            payment={booking.payment}
+            paymentStatus={booking.paymentStatus}
             bookingId={booking._id ?? id}
+            managerId={booking?.managerId}
           />
         </div>
 

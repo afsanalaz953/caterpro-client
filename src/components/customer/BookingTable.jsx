@@ -90,8 +90,8 @@ Booking Status
            
             {/* <Table.Cell className="text-green-500" >  <OrderStatusBadge orderId={orderedData._id}
     currentStatus={orderedData.status}  /> </Table.Cell>  */}
-             <Table.Cell className="" > {orderedData.status}</Table.Cell> 
-             <Table.Cell className="" > {orderedData.payment}</Table.Cell> 
+             <Table.Cell className="" > {orderedData.bookingStatus}</Table.Cell> 
+             <Table.Cell className="" > {orderedData.paymentStatus}</Table.Cell> 
              {/* <Table.Cell className="" > {new Date(orderedData.createdAt).toLocaleDateString('en-GB')}</Table.Cell>  */}
            {/* <Table.Cell className='flex gap-2'> <BuyerAcceptButton orderId={orderedData._id} orderStatus={orderedData.orderStatus} />  
            < CancelledButton id={orderedData._id} />

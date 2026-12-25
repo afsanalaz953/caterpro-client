@@ -122,7 +122,7 @@ const Navbar = () => {
                 className="rounded-full object-cover bg-[#4A2B13]"
               />
               <div>
-                <p className="text-3xl font-bold tracking-widest  hover:text-white">CaterPro</p>
+                <p className="text-3xl text-orange-600 font-bold tracking-widest  hover:text-white">CaterPro</p>
                 {/* <p className="font-bold text-2xl leading-none">CaterPro</p> */}
                 <p className="text-[#68848B] text-sm">Catering Service Hub</p>
               </div>
@@ -136,7 +136,7 @@ const Navbar = () => {
                 <li key={href}>
                   <Link
                     href={href}
-                    className={`pb-1 transition-colors hover:text-[#087C7E] ${
+                    className={`pb-1 transition-colors text-orange-600 hover:text-[#087C7E] ${
                       isActive(href) ? "border-b-4 border-b-cyan-600" : ""
                     }`}
                   >

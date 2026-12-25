@@ -80,7 +80,7 @@ const AllCateringPackagesPage = async ({ searchParams }) => {
       : "No packages found.";
 
   return (
-    <section className="container mx-auto bg-[#142A5E] flex flex-col gap-6 px-4 py-10">
+    <section className="container mx-auto bg-[#4A2B13] flex flex-col gap-6 px-4 py-10">
       {/* Header */}
       <div className="flex flex-col gap-1">
         <h1 className="text-3xl font-bold text-[#FFC000]">All Packages</h1>
